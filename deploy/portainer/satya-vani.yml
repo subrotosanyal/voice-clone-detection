@@ -170,16 +170,22 @@ services:
       - "traefik.http.routers.satya-vani-secure.rule=Host(`play.sanyal.net`) && PathPrefix(`/satya-vani`)"
       - "traefik.http.routers.satya-vani-secure.tls.certresolver=letsencrypt"
       - "traefik.http.routers.satya-vani-secure.service=satya-vani-service"
-      - "traefik.http.routers.satya-vani-secure.middlewares=satya-vani-stripprefix"
+      - "traefik.http.routers.satya-vani-secure.middlewares=satya-vani-stripprefix,sablier-satya-vani"
 
       # LAN route, matching the pattern the other stacks use.
       - "traefik.http.routers.satya-vani-lan-secure.entrypoints=websecure"
       - "traefik.http.routers.satya-vani-lan-secure.rule=ClientIP(`192.168.1.0/24`) && PathPrefix(`/satya-vani`)"
       - "traefik.http.routers.satya-vani-lan-secure.tls=true"
       - "traefik.http.routers.satya-vani-lan-secure.service=satya-vani-service"
-      - "traefik.http.routers.satya-vani-lan-secure.middlewares=satya-vani-stripprefix"
+      - "traefik.http.routers.satya-vani-lan-secure.middlewares=satya-vani-stripprefix,sablier-satya-vani"
 
       - "traefik.http.services.satya-vani-service.loadbalancer.server.port=8000"
+      # Sablier on-demand: wakes satya-vani containers after 15 min idle
+      - "traefik.http.middlewares.sablier-satya-vani.plugin.sablier.names=satya-vani-live-call-api-1,satya-vani-whisper-live-1,satya-vani-vexyl-stt-1"
+      - "traefik.http.middlewares.sablier-satya-vani.plugin.sablier.sablierUrl=http://sablier:10000"
+      - "traefik.http.middlewares.sablier-satya-vani.plugin.sablier.sessionDuration=15m"
+      - "traefik.http.middlewares.sablier-satya-vani.plugin.sablier.dynamic.displayName=Satya Vani"
+      - "traefik.http.middlewares.sablier-satya-vani.plugin.sablier.dynamic.theme=hacker-terminal"
 
       # Strips "/satya-vani" back off before forwarding — see the top-of-file
       # note on why this app needs it (root-relative asset/API/WS paths),
