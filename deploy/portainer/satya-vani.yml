@@ -186,6 +186,7 @@ services:
       - "traefik.http.middlewares.sablier-satya-vani.plugin.sablier.sessionDuration=15m"
       - "traefik.http.middlewares.sablier-satya-vani.plugin.sablier.dynamic.displayName=Satya Vani"
       - "traefik.http.middlewares.sablier-satya-vani.plugin.sablier.dynamic.theme=hacker-terminal"
+      - "traefik.http.middlewares.sablier-satya-vani.plugin.sablier.ignoreUserAgent=curl/8.23.0"
 
       # Strips "/satya-vani" back off before forwarding — see the top-of-file
       # note on why this app needs it (root-relative asset/API/WS paths),
